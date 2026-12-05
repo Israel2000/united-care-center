@@ -27,13 +27,12 @@ module.exports = async function handler(req, res) {
   const message = String(body.message || '').trim();
 
   const services = [
-    'Home & Personal Support Services',
-    'Respite Care',
-    'Community-Based Skill Building & Social Support',
+    'Home Care Agency',
+    'Community Support Services',
+    'Residential Services',
     'Non-Emergency Medical (NEMT) Transportation',
     'Non-Medical (NMT) Transportation',
-    'Host Home',
-    'Something else / Not sure yet',
+    'Something else / Not sure yet'
   ];
 
   if (name.length < 2 || name.length > 100) {
