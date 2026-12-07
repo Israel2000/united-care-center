@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
         // For now: send to the owner only (Resend onboarding domain only
         // allows the account owner's email). Switch to the client address
         // after a domain is verified in Resend.
-        to: ['ibelete2000@gmail.com'],
+        to: ['admin@unitedcarecenterco.com'],
         reply_to: email,
         subject: 'Website inquiry — ' + service + ' — ' + name,
         text: text,
