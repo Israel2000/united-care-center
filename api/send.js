@@ -32,7 +32,10 @@ module.exports = async function handler(req, res) {
     'Residential Services',
     'Non-Emergency Medical (NEMT) Transportation',
     'Non-Medical (NMT) Transportation',
-    'Something else / Not sure yet'
+    'Something else / Not sure yet',
+    'Job Application — Direct Support Professional (DSP)',
+    'Job Application — Family Caregiver',
+    'Job Application — Host Home Provider (Independent Contractor)'
   ];
 
   if (name.length < 2 || name.length > 100) {
@@ -58,6 +61,11 @@ module.exports = async function handler(req, res) {
     'Interested in: ' + service + '\n\n' +
     message;
 
+  const isApplication = service.indexOf('Job Application — ') === 0;
+  const subject = isApplication
+    ? 'Job application — ' + service.replace('Job Application — ', '') + ' — ' + name
+    : 'Website inquiry — ' + service + ' — ' + name;
+
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -67,12 +75,10 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         from: 'United Care Center <onboarding@resend.dev>',
-        // For now: send to the owner only (Resend onboarding domain only
-        // allows the account owner's email). Switch to the client address
-        // after a domain is verified in Resend.
+        // Sends to the client's admin inbox (Resend account admin@unitedcarecenterco.com).
         to: ['admin@unitedcarecenterco.com'],
         reply_to: email,
-        subject: 'Website inquiry — ' + service + ' — ' + name,
+        subject: subject,
         text: text,
       }),
     });
